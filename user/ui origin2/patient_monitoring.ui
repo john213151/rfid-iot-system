@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1168</width>
+    <height>629</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>중환자 관제 및 실시간 낙상 감지 대시보드 (Patient Monitoring System)</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QDialog { background-color: #f1f5f9; font-family: 'Segoe UI', 'Malgun Gothic'; }
+    QGroupBox { font-weight: bold; font-size: 13px; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 8px; margin-top: 12px; background-color: #ffffff; }
+    QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #0f172a; }
+    QLabel { color: #334155; font-weight: 500; }
+    QPushButton { background-color: #475569; color: white; border: none; border-radius: 4px; font-weight: bold; }
+    QPushButton:hover { background-color: #334155; }
+    QPushButton#cameraButton { background-color: #0284c7; }
+    QPushButton#cameraButton:hover { background-color: #0369a1; }
+    QPushButton#emergencyreleaseButton { background-color: #ef4444; font-size: 13px; }
+    QPushButton#emergencyreleaseButton:hover { background-color: #dc2626; }
+    QPushButton#opendoorButton { background-color: #10b981; }
+    QPushButton#opendoorButton:hover { background-color: #059669; }
+    QPushButton#closedoorButton { background-color: #64748b; }
+    QPushButton#closedoorButton:hover { background-color: #475569; }
+    QTableWidget, QListView { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 4px; }
+   </string>
+  </property>
+  <widget class="QGroupBox" name="groupBox">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>20</y>
+     <width>641</width>
+     <height>351</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>실시간 환자 모니터링 (Patient Monitoring)</string>
+   </property>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>50</y>
+      <width>301</width>
+      <height>241</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #000000; border: 2px solid #334155;</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_3">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>30</y>
+      <width>261</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>낙상 이벤트 상태 (Fall Event Status)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>30</y>
+      <width>221</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>웹캠 관제 화면 1</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="cameraButton">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>300</y>
+      <width>191</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>카메라 연결 (Camera)</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="captureButton">
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>300</y>
+      <width>91</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>스냅샷 캡처</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="recordButton">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>300</y>
+      <width>91</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>영상 녹화</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="eventText">
+    <property name="geometry">
+     <rect>
+      <x>340</x>
+      <y>70</y>
+      <width>260</width>
+      <height>161</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px;</string>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot;font-size:18pt; font-weight:bold; color:#ef4444;&quot;&gt;■ FALL (낙상 발생)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size:18pt; font-weight:bold; color:#10b981;&quot;&gt;■ NORMAL (정상 상태)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_2">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>380</y>
+     <width>341</width>
+     <height>231</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>병동 출입문 제어 (Door Control)</string>
+   </property>
+   <widget class="QPushButton" name="opendoorButton">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>30</y>
+      <width>71</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>문 열림
+(Open)</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="closedoorButton">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>130</y>
+      <width>71</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>문 닫힘
+(Close)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="doorText">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>40</y>
+      <width>181</width>
+      <height>161</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 5px; border-radius: 4px;</string>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot;font-size:20pt; font-weight:bold; color:#0284c7;&quot;&gt;OPEN&lt;/span&gt;&lt;/p&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot;font-size:20pt; font-weight:bold; color:#64748b;&quot;&gt;CLOSE&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_4">
+   <property name="geometry">
+    <rect>
+     <x>1010</x>
+     <y>380</y>
+     <width>121</width>
+     <height>231</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>시스템 서버</string>
+   </property>
+   <widget class="QPushButton" name="serverButton">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>40</y>
+      <width>91</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0f172a;</string>
+    </property>
+    <property name="text">
+     <string>서버 연결
+(Connect)</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_3">
+   <property name="geometry">
+    <rect>
+     <x>670</x>
+     <y>20</y>
+     <width>461</width>
+     <height>351</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string>알람 로그 내역 (Alarm Log)</string>
+   </property>
+   <widget class="QPushButton" name="emergencyreleaseButton">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>60</y>
+      <width>111</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>비상 해제
+Emergency</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_4">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>30</y>
+      <width>201</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>발생 위치 및 타임라인</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="AlarmcvsButton">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>270</y>
+      <width>111</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>로그 출력
+(CSV Out)</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="alarmlogList">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>60</y>
+      <width>291</width>
+      <height>271</height>
+     </rect>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_5">
+   <property name="geometry">
+    <rect>
+     <x>380</x>
+     <y>380</y>
+     <width>391</width>
+     <height>231</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string> 실시간 베드 배치 및 등록 현황 (ID, 성명)</string>
+   </property>
+   <widget class="QListView" name="enrollList">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>30</y>
+      <width>221</width>
+      <height>192</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="enrolldeleteButton">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>40</y>
+      <width>91</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>선택 삭제</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="enrollguiButton">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>140</y>
+      <width>91</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>등록 GUI
+열기</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
