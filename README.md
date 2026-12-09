@@ -34,6 +34,44 @@
 
 * **8 directories, 19 files**
 
+
+DROP TABLE IF EXISTS patients;
+
+-- 라디오 버튼 입력에 맞춘 심플한 환자 테이블 생성
+
+SELECT * FROM patients;
+
+postresql 리눅스 설치방법
+sudo apt install postgresql postgresql-contrib
+
+postresql 리눅스 설정방법
+sudo -i -u postgres psql
+
+
+비번설정
+ALTER USER postgres WITH PASSWORD '8888'; 
+#비밀번호는 알아서 정하세요
+
+파이썬용 데이터베이스 생성
+CREATE DATABASE hospital_db OWNER postgres;
+
+새로만든  db 들어가기
+\c hospital_db
+
+테이블 만들기
+CREATE TABLE patients (
+    p_num        INT PRIMARY KEY,          -- NO ('i')
+    name         VARCHAR(10) NOT NULL,     -- 이름 ('10s')
+    gender       CHAR(1) NOT NULL,         -- 성별 ('c', UI에서 'M'/'F' 전달)
+    age          INT,                      -- 나이 ('i')
+    blood_type   VARCHAR(6),               -- 혈액형 ('6s')
+    height       REAL,                     -- 키 ('f')
+    weight       REAL,                     -- 몸무게 ('f')
+    disease      VARCHAR(15),              -- 질환 ('15s')
+    meds         VARCHAR(15)               -- 복용약 ('15s')
+);
+
+
 <img width="1171" height="661" alt="ui1_1" src="https://github.com/user-attachments/assets/4678b197-53a8-4fb9-a8f9-639f03af9b70" />
 
 <img width="1031" height="761" alt="ui2_1" src="https://github.com/user-attachments/assets/caff4594-1745-445c-844f-b473e9a10d59" />
