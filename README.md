@@ -1,5 +1,7 @@
 # rfid-iot-system
 
+Copyright (c) 2026 김진욱. All rights reserved.
+
 ## 📁 프로젝트 구조
 
 ```text
