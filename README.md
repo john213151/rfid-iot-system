@@ -1,6 +1,5 @@
 # rfid-iot-system
 
-Copyright (c) 2026 김진욱. All rights reserved.
 
 ## 📁 프로젝트 구조
 
@@ -101,3 +100,13 @@ SELECT * FROM patients;
 <img width="1750" height="887" alt="mornitoring gui" src="https://github.com/user-attachments/assets/0102ee33-5cb1-4cea-905d-8d9bc666ab33" />
 
 <img width="952" height="507" alt="postresql db" src="https://github.com/user-attachments/assets/58f1d6a5-fb7e-404f-a1dd-a62fc08929e1" />
+
+
+## License & Copyright
+Copyright © 2026 김진욱 (Jinuk Kim). All rights reserved.  
+
+All source code, hardware designs, and demonstration media in this repository are the intellectual property of the author. 
+Unauthorized reproduction or commercial use is strictly prohibited.
+
+
+Contact: fryders.warth [at] gmail [dot] com
